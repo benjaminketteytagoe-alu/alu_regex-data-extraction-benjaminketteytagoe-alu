@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Extraction Validator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Welcome to Ben's Data Extraction Validator</h1>
+            <h2>ALU's Formative Assessment</h2>
+            <p>Regex-based validation system for your web data extraction</p>
+        </div>
+
+        <div class="validator-grid">
+            <!-- Email Validator -->
+            <div class="validator-card">
+                <h3>Email Addresses</h3>
+                <div class="input-group" id="email-group">
+                    <input type="text" id="email-input" placeholder="Enter email address...">
+                    <div class="feedback" id="email-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>user@example.com</li>
+                        <li>firstname.lastname@company.co.uk</li>
+                        <li>admin.user@subdomain.example.org</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- URL Validator -->
+            <div class="validator-card">
+                <h3>URLs</h3>
+                <div class="input-group" id="url-group">
+                    <input type="text" id="url-input" placeholder="Enter URL...">
+                    <div class="feedback" id="url-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>https://www.example.com</li>
+                        <li>https://subdomain.example.org/page</li>
+                        <li>http://site.com/path/to/page</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Phone Validator -->
+            <div class="validator-card">
+                <h3>Phone Numbers</h3>
+                <div class="input-group" id="phone-group">
+                    <input type="text" id="phone-input" placeholder="Enter phone number...">
+                    <div class="feedback" id="phone-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>(123) 456-7890</li>
+                        <li>123-456-7890</li>
+                        <li>123.456.7890</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Credit Card Validator -->
+            <div class="validator-card">
+                <h3>Credit Card Numbers</h3>
+                <div class="input-group" id="card-group">
+                    <input type="text" id="card-input" placeholder="Enter credit card number...">
+                    <div class="feedback" id="card-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>1234 5678 9012 3456</li>
+                        <li>1234-5678-9012-3456</li>
+                        <li>1234567890123456</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Time Validator -->
+            <div class="validator-card">
+                <h3>Time Format</h3>
+                <div class="input-group" id="time-group">
+                    <input type="text" id="time-input" placeholder="Enter time...">
+                    <div class="feedback" id="time-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>14:30 (24-hour)</li>
+                        <li>2:30 PM (12-hour)</li>
+                        <li>09:45 AM</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- HTML Tags Validator -->
+            <div class="validator-card">
+                <h3>HTML Tags</h3>
+                <div class="input-group" id="html-group">
+                    <input type="text" id="html-input" placeholder="Enter HTML tag...">
+                    <div class="feedback" id="html-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>&lt;p&gt;</li>
+                        <li>&lt;div class="example"&gt;</li>
+                        <li>&lt;img src="image.jpg" alt="desc"&gt;</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Hashtags Validator -->
+            <div class="validator-card">
+                <h3>Hashtags</h3>
+                <div class="input-group" id="hashtag-group">
+                    <input type="text" id="hashtag-input" placeholder="Enter hashtag...">
+                    <div class="feedback" id="hashtag-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>#example</li>
+                        <li>#ThisIsAHashtag</li>
+                        <li>#WebDevelopment2024</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Currency Validator -->
+            <div class="validator-card">
+                <h3>Currency Amounts</h3>
+                <div class="input-group" id="currency-group">
+                    <input type="text" id="currency-input" placeholder="Enter currency amount...">
+                    <div class="feedback" id="currency-feedback"></div>
+                </div>
+                <div class="examples">
+                    <h4>Valid Examples:</h4>
+                    <ul>
+                        <li>$19.99</li>
+                        <li>$1,234.56</li>
+                        <li>$50</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bulk Extractor -->
+        <div class="bulk-extractor">
+            <h3>Bulk Data Extraction</h3>
+            <textarea class="bulk-input" id="bulk-text" placeholder="Paste your text here to extract">
+                
+            </textarea> <br>
+            <button class="extract-btn" onclick="extractAllData()">🚀 Extract All Data</button>
+
+            <div class="stats" id="extraction-stats" style="display: none;">
+                <div class="stat-card">
+                    <span class="number" id="email-count">0</span>
+                    <span class="label">Emails</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="url-count">0</span>
+                    <span class="label">URLs</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="phone-count">0</span>
+                    <span class="label">Phones</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="card-count">0</span>
+                    <span class="label">Cards</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="time-count">0</span>
+                    <span class="label">Times</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="html-count">0</span>
+                    <span class="label">HTML</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="hashtag-count">0</span>
+                    <span class="label">Hashtags</span>
+                </div>
+                <div class="stat-card">
+                    <span class="number" id="currency-count">0</span>
+                    <span class="label">Currency</span>
+                </div>
+            </div>
+
+            <div class="results" id="extraction-results"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
